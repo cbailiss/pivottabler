@@ -1921,7 +1921,7 @@ PivotDataGroup <- R6::R6Class("PivotDataGroup",
    #' @field variableName A character value that specifies the name of the
    #' variable in the data frame that this group relates to and will filter.
    variableName = function(value) {
-     if(is.null(private$p_filters)) return(invisible(NULL))
+     if(is.null(private$p_filters)||(private$p_filters$count==0)) return(invisible(NULL))
      if(private$p_filters$count>1) stop("PivotDataGroup$variableName: The data group has filters for more than one variable.  Please retrieve the filters via the filters property.", call. = FALSE)
      return(invisible(private$p_filters$filters[[1]]$variableName))
    },
@@ -1930,8 +1930,8 @@ PivotDataGroup <- R6::R6Class("PivotDataGroup",
    #' `variableName` to select the data to match this row/column in the pivot
    #' table.
    values = function(value) {
-     if(is.null(private$p_filters)) return(invisible(NULL))
-     if(private$p_filters$count>1) stop("PivotDataGroup$variableName: The data group has filters for more than one variable.  Please retrieve the filters via the filters property.", call. = FALSE)
+     if(is.null(private$p_filters)||(private$p_filters$count==0)) return(invisible(NULL))
+     if(private$p_filters$count>1) stop("PivotDataGroup$values: The data group has filters for more than one variable.  Please retrieve the filters via the filters property.", call. = FALSE)
      return(invisible(private$p_filters$filters[[1]]$values))
    },
 

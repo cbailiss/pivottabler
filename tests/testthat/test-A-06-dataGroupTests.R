@@ -797,3 +797,31 @@ for(i in 1:nrow(scenarios)) {
   })
 }
 
+
+test_that("data group variableName and values return NULL when filters are empty", {
+  library(pivottabler)
+  pt <- PivotTable$new()
+  pt$addData(bhmtrains)
+  pt$addColumnDataGroups("TrainCategory")
+  pt$addRowDataGroups("TOC")
+  pt$defineCalculation(calculationName="TotalTrains", summariseExpression="n()")
+  pt$defineCalculation(calculationName="MaxSpeed", summariseExpression="max(SchedSpeedMPH, na.rm=TRUE)")
+  cgrps <- pt$addColumnCalculationGroups()
+  emptyGrp <- pt$addRowGroup(caption="Custom")
+  pt$evaluatePivot()
+
+  expect_null(pt$columnGroup$variableName)
+  expect_null(pt$columnGroup$values)
+  expect_null(pt$rowGroup$variableName)
+  expect_null(pt$rowGroup$values)
+  expect_null(emptyGrp$variableName)
+  expect_null(emptyGrp$values)
+  expect_null(cgrps[[1]]$variableName)
+  expect_null(cgrps[[1]]$values)
+
+  cg <- pt$getLeafColumnGroup(c=1)
+  expect_identical(cg$parentGroup$variableName, "TrainCategory")
+  expect_identical(cg$parentGroup$values, "Express Passenger")
+})
+
+
